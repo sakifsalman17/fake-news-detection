@@ -1,0 +1,238 @@
+{
+  "nbformat": 4,
+  "nbformat_minor": 0,
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "name": "python3",
+      "display_name": "Python 3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "cells": [
+    {
+      "cell_type": "code",
+      "execution_count": 1,
+      "metadata": {
+        "id": "_FSZkVR2SGkh"
+      },
+      "outputs": [],
+      "source": [
+        "import pandas as pd\n",
+        "from sklearn.model_selection import train_test_split\n",
+        "from sklearn.feature_extraction.text import CountVectorizer\n",
+        "from sklearn.naive_bayes import MultinomialNB\n",
+        "from sklearn.metrics import accuracy_score"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "data = {\n",
+        "    'news': [\n",
+        "        'Government announces new education policy',\n",
+        "        'Scientists discover a new planet',\n",
+        "        'Aliens attack the earth',\n",
+        "        'Win free money now',\n",
+        "        'Government launches new project',\n",
+        "        'Shocking news about magic cure',\n",
+        "        'School opens for new session',\n",
+        "        'You won a lottery',\n",
+        "        'New hospital opens in the city',\n",
+        "        'Secret trick makes you rich overnight'\n",
+        "    ],\n",
+        "\n",
+        "    'label': [\n",
+        "        'Real',\n",
+        "        'Real',\n",
+        "        'Fake',\n",
+        "        'Fake',\n",
+        "        'Real',\n",
+        "        'Fake',\n",
+        "        'Real',\n",
+        "        'Fake',\n",
+        "        'Real',\n",
+        "        'Fake'\n",
+        "    ]\n",
+        "}\n",
+        "\n",
+        "df = pd.DataFrame(data)\n",
+        "\n",
+        "print(df)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "3-NZrD9PSxvq",
+        "outputId": "302634d7-8269-48e9-cc13-49d6f65bf510"
+      },
+      "execution_count": 2,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "                                        news label\n",
+            "0  Government announces new education policy  Real\n",
+            "1           Scientists discover a new planet  Real\n",
+            "2                    Aliens attack the earth  Fake\n",
+            "3                         Win free money now  Fake\n",
+            "4            Government launches new project  Real\n",
+            "5             Shocking news about magic cure  Fake\n",
+            "6               School opens for new session  Real\n",
+            "7                          You won a lottery  Fake\n",
+            "8             New hospital opens in the city  Real\n",
+            "9      Secret trick makes you rich overnight  Fake\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "vectorizer = CountVectorizer()\n",
+        "\n",
+        "X = vectorizer.fit_transform(df['news'])\n",
+        "\n",
+        "y = df['label']\n",
+        "\n",
+        "print(\"Text Converted into Numbers!\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "1xPh6mL6S9aV",
+        "outputId": "25a601c9-beca-4c69-df8e-3b4cfce88122"
+      },
+      "execution_count": 3,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Text Converted into Numbers!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "X_train, X_test, y_train, y_test = train_test_split(\n",
+        "    X, y, test_size=0.2, random_state=42\n",
+        ")\n",
+        "\n",
+        "print(\"Training Data:\", X_train.shape)\n",
+        "print(\"Testing Data:\", X_test.shape)"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "Ns8y1tiVTFco",
+        "outputId": "f81ddc85-f662-4862-babb-7b1e605752e5"
+      },
+      "execution_count": 4,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Training Data: (8, 38)\n",
+            "Testing Data: (2, 38)\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "model = MultinomialNB()\n",
+        "\n",
+        "model.fit(X_train, y_train)\n",
+        "\n",
+        "print(\"Model Training Complete!\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "piKxRzetTR9g",
+        "outputId": "7ca54797-7cc6-4915-852a-9032c6e9d372"
+      },
+      "execution_count": 5,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Model Training Complete!\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "predictions = model.predict(X_test)\n",
+        "\n",
+        "accuracy = accuracy_score(y_test, predictions)\n",
+        "\n",
+        "print(\"Model Accuracy:\", accuracy * 100, \"%\")"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "L6lbBZGkTcWR",
+        "outputId": "6d860341-a43d-441b-d13f-d0e3e7a5b9e5"
+      },
+      "execution_count": 6,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Model Accuracy: 100.0 %\n"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "news = input(\"Enter a news: \")\n",
+        "\n",
+        "news_vector = vectorizer.transform([news])\n",
+        "\n",
+        "result = model.predict(news_vector)\n",
+        "\n",
+        "print(\"News Result:\", result[0])"
+      ],
+      "metadata": {
+        "colab": {
+          "base_uri": "https://localhost:8080/"
+        },
+        "id": "iDt1dDraTjjy",
+        "outputId": "dd6c8e66-3ecc-4668-d827-93539a5f94da"
+      },
+      "execution_count": 7,
+      "outputs": [
+        {
+          "output_type": "stream",
+          "name": "stdout",
+          "text": [
+            "Enter a news: Government announces new education policy\n",
+            "News Result: Real\n"
+          ]
+        }
+      ]
+    }
+  ]
+}
